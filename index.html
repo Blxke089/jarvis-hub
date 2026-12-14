@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050b16">
+<title>JARVIS HUB</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at center,#102e4c,#050b16 70%);color:#e9faff;font-family:Arial,sans-serif;min-height:100vh}
+header{padding:22px;text-align:center;border-bottom:1px solid #35cfff55;color:#5ce8ff;letter-spacing:5px}
+main{max-width:900px;margin:auto;padding:25px 18px;text-align:center}
+h1{font-size:clamp(25px,6vw,42px);font-weight:300;letter-spacing:5px}
+.sub{color:#82aabd;font-size:11px;letter-spacing:3px}
+.reactor{width:190px;height:190px;margin:55px auto;border:2px solid #52dfff;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 25px #21caff, inset 0 0 30px #21caff66;position:relative}
+.reactor:before,.reactor:after{content:"";position:absolute;inset:-15px;border:1px solid #3bcfff;border-radius:50%;border-left-color:transparent;border-right-color:transparent;animation:spin 8s linear infinite}
+.reactor:after{inset:-28px;animation-direction:reverse;animation-duration:13s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.reactor strong{font-size:21px;letter-spacing:3px;text-shadow:0 0 15px #4deaff}
+.nodes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+button{background:#0b2238;color:#dffaff;border:1px solid #42d9ff88;border-radius:12px;padding:17px;cursor:pointer;font-size:14px}
+button:hover{background:#10436a;box-shadow:0 0 16px #2bcfff55}
+.panel{margin-top:24px;padding:20px;border:1px solid #39cfff66;border-radius:15px;background:#081b2ddd;text-align:left}
+.panel h2{color:#59e7ff;font-weight:400;letter-spacing:2px}
+input,textarea{width:100%;padding:12px;margin:8px 0;background:#06111e;color:white;border:1px solid #42d9ff77;border-radius:8px}
+.item{padding:12px;border-bottom:1px solid #ffffff22;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.small{font-size:12px;color:#8daec0;line-height:1.6}
+.hidden{display:none}
+footer{text-align:center;color:#55778e;font-size:10px;padding:35px}
+</style>
+</head>
+<body>
+<header>J A R V I S&nbsp; H U B</header>
+<main>
+<h1>KOMMANDOZENTRALE</h1>
+<div class="sub">PERSONAL INTELLIGENCE SYSTEM</div>
+
+<div class="reactor"><strong>J.A.R.V.I.S.</strong></div>
+
+<div class="nodes">
+<button onclick="show('projects')">▣ PROJEKTE</button>
+<button onclick="show('security')">◇ PASSWORD SECURITY</button>
+<button onclick="show('ideas')">✧ IDEEN</button>
+<button onclick="show('system')">⚙ SYSTEM</button>
+</div>
+
+<section class="panel" id="projects">
+<h2>PROJEKTE</h2>
+<div id="projectList"></div>
+<input id="newProject" placeholder="Neues Projekt benennen">
+<button onclick="addProject()">＋ Projekt erstellen</button>
+</section>
+
+<section class="panel hidden" id="security">
+<h2>PASSWORD SECURITY</h2>
+<p class="small">Passwortgenerator. Dies ist noch kein sicherer Passwort-Tresor. Bitte hier keine echten Zugangsdaten speichern.</p>
+<label>Passwortlänge</label>
+<input id="length" type="number" min="12" max="64" value="20">
+<button onclick="generate()">Sicheres Passwort generieren</button>
+<p id="password" style="overflow-wrap:anywhere;color:#62eaff"></p>
+<button onclick="copyPassword()">Kopieren</button>
+</section>
+
+<section class="panel hidden" id="ideas">
+<h2>IDEEN</h2>
+<textarea id="ideaText" rows="5" placeholder="Deine Ideen ..."></textarea>
+<button onclick="saveIdeas()">Ideen lokal speichern</button>
+</section>
+
+<section class="panel hidden" id="system">
+<h2>SYSTEM STATUS</h2>
+<p>● JARVIS CORE ONLINE</p>
+<p>● LOCAL STORAGE AKTIV</p>
+<p class="small">Deine Projektnamen und Ideen werden im Browser auf diesem Gerät gespeichert. Browserdaten können durch iOS gelöscht werden.</p>
+</section>
+</main>
+<footer>JARVIS HUB · PRIVATE DEVICE INTERFACE</footer>
+
+<script>
+const defaults=["Password Security","Mein erstes Projekt","Ideen"];
+let projects=JSON.parse(localStorage.getItem("jarvisProjects")||"null")||defaults;
+function show(id){
+["projects","security","ideas","system"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+}
+function render(){
+document.getElementById("projectList").innerHTML=projects.map((p,i)=>
+'<div class="item"><span>'+escapeText(p)+'</span><button onclick="removeProject('+i+')">Entfernen</button></div>'
+).join("");
+}
+function escapeText(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function addProject(){
+let p=document.getElementById("newProject").value.trim();
+if(!p)return;
+projects.push(p);
+localStorage.setItem("jarvisProjects",JSON.stringify(projects));
+document.getElementById("newProject").value="";
+render();
+}
+function removeProject(i){
+projects.splice(i,1);
+localStorage.setItem("jarvisProjects",JSON.stringify(projects));
+render();
+}
+function generate(){
+let n=Math.max(12,Math.min(64,Number(document.getElementById("length").value)||20));
+let chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*+-_";
+let a=new Uint32Array(n);
+crypto.getRandomValues(a);
+document.getElementById("password").textContent=Array.from(a,x=>chars[x%chars.length]).join("");
+}
+function copyPassword(){
+let p=document.getElementById("password").textContent;
+if(p&&navigator.clipboard)navigator.clipboard.writeText(p);
+}
+function saveIdeas(){
+localStorage.setItem("jarvisIdeas",document.getElementById("ideaText").value);
+alert("Lokal gespeichert!");
+}
+document.getElementById("ideaText").value=localStorage.getItem("jarvisIdeas")||"";
+render();
+</script>
+</body>
+</html>
