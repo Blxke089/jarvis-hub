@@ -1,0 +1,13 @@
+
+{
+  "name": "SECURITY NOTES",
+  "short_name": "Security Notes",
+  "description": "Dein persönlicher, lokaler und verschlüsselter Notiz-Tresor.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#100d18",
+  "theme_color": "#100d18"
+}
