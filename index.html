@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100d18">
+<link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>SECURITY NOTES</title>
 <style>
 :root{--bg:#100d18;--panel:#1b1625;--panel2:#241d31;--accent:#a875ff;--glow:#a875ff55;--text:#f7f3ff;--muted:#aaa0b9;--line:#ffffff13;--danger:#ff647c}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,var(--glow),transparent 55%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:720px;margin:auto;padding:env(safe-area-inset-top) 16px calc(92px + env(safe-area-inset-bottom))}.top{padding:26px 4px 18px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:12px;letter-spacing:3px;color:var(--muted);font-weight:800}.brand b{color:var(--accent)}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:2px;font-weight:800}.title{font-size:30px;font-weight:800;margin:8px 0}.sub{color:var(--muted);line-height:1.5}.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 12px 40px #0003}.field{display:block;margin:14px 0}.field span{display:block;color:var(--muted);font-size:12px;margin:0 0 7px}.field input,.field textarea,.search{width:100%;border:1px solid var(--line);background:#100d18;color:var(--text);border-radius:13px;padding:14px;outline:none}.field input:focus,.field textarea:focus,.search:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}.field textarea{min-height:90px;resize:vertical}.btn{border:0;border-radius:13px;padding:13px 17px;background:var(--accent);color:#160f22;font-weight:800}.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.btn.danger{background:#572536;color:#ffdce3}.btn.full{width:100%;margin-top:8px}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.hidden{display:none!important}.hint{font-size:12px;color:var(--muted);line-height:1.5}.tabs{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#100d18ed;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px}.tabs button{max-width:220px;flex:1;background:transparent;border:0;color:var(--muted);padding:10px 4px;border-radius:12px;font-size:12px}.tabs button.active{background:var(--glow);color:var(--accent)}.tabs strong{display:block;font-size:18px;margin-bottom:3px}.account{display:flex;gap:13px;align-items:center;padding:14px;border:1px solid var(--line);background:#ffffff06;border-radius:16px;margin:9px 0;width:100%;text-align:left}.logo{width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;background:var(--glow);color:var(--accent);font-weight:900;font-size:18px}.account .meta{min-width:0;flex:1}.account .meta b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.account .meta small{color:var(--muted)}.account .chev{color:var(--muted)}.swatches{display:flex;gap:12px;flex-wrap:wrap}.swatch{width:34px;height:34px;border-radius:50%;border:3px solid #ffffff44}.swatch.selected{outline:2px solid white;outline-offset:3px}.setupChoice{display:flex;gap:10px;margin:12px 0}.setupChoice button{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left}.setupChoice button.selected{border-color:var(--accent);box-shadow:0 0 0 2px var(--glow)}.detailValue{padding:12px;background:#100d18;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:var(--panel2);padding:12px 18px;border:1px solid var(--line);border-radius:12px;z-index:10;box-shadow:0 8px 30px #0008}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,var(--glow),transparent 55%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:720px;margin:auto;padding:env(safe-area-inset-top) 16px calc(92px + env(safe-area-inset-bottom))}.top{padding:26px 4px 18px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:12px;letter-spacing:3px;color:var(--muted);font-weight:800}.brand b{color:var(--accent)}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:2px;font-weight:800}.title{font-size:30px;font-weight:800;margin:8px 0}.sub{color:var(--muted);line-height:1.5}.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 12px 40px #0003}.field{display:block;margin:14px 0}.field span{display:block;color:var(--muted);font-size:12px;margin:0 0 7px}.field input,.field textarea,.search{width:100%;border:1px solid var(--line);background:#100d18;color:var(--text);border-radius:13px;padding:14px;outline:none}.field input:focus,.field textarea:focus,.search:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}.field textarea{min-height:90px;resize:vertical}.btn{border:0;border-radius:13px;padding:13px 17px;background:var(--accent);color:#160f22;font-weight:800}.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.btn.danger{background:#572536;color:#ffdce3}.btn.full{width:100%;margin-top:8px}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.hidden{display:none!important}.hint{font-size:12px;color:var(--muted);line-height:1.5}.tabs{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#100d18ed;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px}.tabs button{max-width:220px;flex:1;background:transparent;border:0;color:var(--muted);padding:10px 4px;border-radius:12px;font-size:12px}.tabs button.active{background:var(--glow);color:var(--accent)}.tabs strong{display:block;font-size:18px;margin-bottom:3px}.account{display:flex;gap:13px;align-items:center;padding:14px;border:1px solid var(--line);background:#ffffff06;border-radius:16px;margin:9px 0;width:100%;text-align:left}.logo{width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;background:var(--glow);color:var(--accent);font-weight:900;font-size:18px}.account .meta{min-width:0;flex:1}.account .meta b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.account .meta small{color:var(--muted)}.account .chev{color:var(--muted)}.swatches{display:flex;gap:12px;flex-wrap:wrap}.swatch{width:34px;height:34px;border-radius:50%;border:3px solid #ffffff44}.swatch.selected{outline:2px solid white;outline-offset:3px}.setupChoice{display:flex;gap:10px;margin:12px 0}.setupChoice button{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left}.setupChoice button.selected{border-color:var(--accent);box-shadow:0 0 0 2px var(--glow)}.detailValue{padding:12px;background:#100d18;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:var(--panel2);padding:12px 18px;border:1px solid var(--line);border-radius:12px;z-index:10;box-shadow:0 8px 30px #0008}.updateBanner{position:fixed;z-index:20;left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom));max-width:680px;margin:auto;padding:14px;background:var(--panel2);border:1px solid var(--accent);border-radius:16px;box-shadow:0 8px 35px #0009;display:flex;align-items:center;gap:12px}.updateBanner span{flex:1;font-size:13px}
 </style>
 </head>
 <body>
@@ -60,6 +61,7 @@
 </div>
 <nav class="tabs hidden" id="tabs"><button class="active" data-tab="notes"><strong>▤</strong>Notes</button><button data-tab="lock"><strong>⌑</strong>Lock</button><button data-tab="settings"><strong>⚙</strong>Settings</button></nav>
 <div id="toast" class="toast hidden"></div>
+<div id="updateBanner" class="updateBanner hidden"><span><b>Neue Version verfügbar</b><br>Update installieren, um die aktuelle Version zu laden.</span><button class="btn" id="updateNow">Update</button><button class="btn secondary" id="updateLater">Später</button></div>
 <script>
 (()=> {
 'use strict';
@@ -115,6 +117,51 @@ $('exportBtn').onclick=exportBackup;
 $('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!data.blob||!data.salt)throw Error();const credential=prompt(data.mode==='pin'?'Backup-PIN eingeben':'Backup-Master-Passwort eingeben');if(credential===null)return;const k=await derive(credential,un64(data.salt));const check=await decrypt(data.check,k);if(check.check!=='SECURITY NOTES')throw Error();const imported=await decrypt(data.blob,k);key=k;vault=imported;localStorage.setItem(DB,JSON.stringify(data));enterApp();showToast('Backup importiert')}catch{showToast('Import fehlgeschlagen – Datei oder Zugangsdaten prüfen.')}e.target.value=''};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')lock()});
 window.addEventListener('pagehide',lock);
+// PWA-Service-Worker und Update-Erkennung
+let pendingWorker = null;
+const updateBanner = $('updateBanner');
+function showUpdate(worker) {
+  pendingWorker = worker;
+  updateBanner.classList.remove('hidden');
+}
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', async () => {
+    try {
+      const registration = await navigator.serviceWorker.register('./sw.js');
+      await registration.update();
+
+      if (registration.waiting && navigator.serviceWorker.controller) {
+        showUpdate(registration.waiting);
+      }
+
+      registration.addEventListener('updatefound', () => {
+        const installing = registration.installing;
+        if (!installing) return;
+        installing.addEventListener('statechange', () => {
+          if (installing.state === 'installed' &&
+              navigator.serviceWorker.controller) {
+            showUpdate(installing);
+          }
+        });
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') registration.update();
+      });
+
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        window.location.reload();
+      });
+    } catch (error) {
+      console.warn('Service Worker konnte nicht registriert werden:', error);
+    }
+  });
+}
+$('updateNow').onclick = () => {
+  if (pendingWorker) pendingWorker.postMessage('SKIP_WAITING');
+};
+$('updateLater').onclick = () => updateBanner.classList.add('hidden');
+
 setupUI();
 })();
 </script>
