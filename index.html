@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="de">
 <head>
@@ -5,165 +6,694 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100d18">
 <link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon-rounded.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>SECURITY NOTES</title>
 <style>
 :root{--bg:#100d18;--panel:#1b1625;--panel2:#241d31;--accent:#a875ff;--glow:#a875ff55;--text:#f7f3ff;--muted:#aaa0b9;--line:#ffffff13;--danger:#ff647c}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,var(--glow),transparent 55%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:720px;margin:auto;padding:env(safe-area-inset-top) 16px calc(92px + env(safe-area-inset-bottom))}.top{padding:26px 4px 18px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:12px;letter-spacing:3px;color:var(--muted);font-weight:800}.brand b{color:var(--accent)}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:2px;font-weight:800}.title{font-size:30px;font-weight:800;margin:8px 0}.sub{color:var(--muted);line-height:1.5}.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 12px 40px #0003}.field{display:block;margin:14px 0}.field span{display:block;color:var(--muted);font-size:12px;margin:0 0 7px}.field input,.field textarea,.search{width:100%;border:1px solid var(--line);background:#100d18;color:var(--text);border-radius:13px;padding:14px;outline:none}.field input:focus,.field textarea:focus,.search:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}.field textarea{min-height:90px;resize:vertical}.btn{border:0;border-radius:13px;padding:13px 17px;background:var(--accent);color:#160f22;font-weight:800}.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.btn.danger{background:#572536;color:#ffdce3}.btn.full{width:100%;margin-top:8px}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.hidden{display:none!important}.hint{font-size:12px;color:var(--muted);line-height:1.5}.tabs{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#100d18ed;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px}.tabs button{max-width:220px;flex:1;background:transparent;border:0;color:var(--muted);padding:10px 4px;border-radius:12px;font-size:12px}.tabs button.active{background:var(--glow);color:var(--accent)}.tabs strong{display:block;font-size:18px;margin-bottom:3px}.account{display:flex;gap:13px;align-items:center;padding:14px;border:1px solid var(--line);background:#ffffff06;border-radius:16px;margin:9px 0;width:100%;text-align:left}.logo{width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;background:var(--glow);color:var(--accent);font-weight:900;font-size:18px}.account .meta{min-width:0;flex:1}.account .meta b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.account .meta small{color:var(--muted)}.account .chev{color:var(--muted)}.swatches{display:flex;gap:12px;flex-wrap:wrap}.swatch{width:34px;height:34px;border-radius:50%;border:3px solid #ffffff44}.swatch.selected{outline:2px solid white;outline-offset:3px}.setupChoice{display:flex;gap:10px;margin:12px 0}.setupChoice button{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left}.setupChoice button.selected{border-color:var(--accent);box-shadow:0 0 0 2px var(--glow)}.detailValue{padding:12px;background:#100d18;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:var(--panel2);padding:12px 18px;border:1px solid var(--line);border-radius:12px;z-index:10;box-shadow:0 8px 30px #0008}.updateBanner{position:fixed;z-index:20;left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom));max-width:680px;margin:auto;padding:14px;background:var(--panel2);border:1px solid var(--accent);border-radius:16px;box-shadow:0 8px 35px #0009;display:flex;align-items:center;gap:12px}.updateBanner span{flex:1;font-size:13px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,var(--glow),transparent 55%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}
+button{cursor:pointer;color:inherit}
+.app{max-width:720px;margin:auto;padding:env(safe-area-inset-top) 16px calc(92px + env(safe-area-inset-bottom))}
+.top{padding:26px 4px 18px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:12px;letter-spacing:3px;color:var(--muted);font-weight:800}
+.brand b{color:var(--accent)}
+.eyebrow{color:var(--accent);font-size:11px;letter-spacing:2px;font-weight:800}
+.title{font-size:30px;font-weight:800;margin:8px 0}
+.sub{color:var(--muted);line-height:1.5}
+.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 12px 40px #0003}
+.field{display:block;margin:14px 0}
+.field span{display:block;color:var(--muted);font-size:12px;margin:0 0 7px}
+.field input,.field textarea,.search{width:100%;border:1px solid var(--line);background:#100d18;color:var(--text);border-radius:13px;padding:14px;outline:none}
+.field input:focus,.field textarea:focus,.search:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.field textarea{min-height:90px;resize:vertical}
+.btn{border:0;border-radius:13px;padding:13px 17px;background:var(--accent);color:#160f22;font-weight:800}
+.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.btn.danger{background:#572536;color:#ffdce3}
+.btn.full{width:100%;margin-top:8px}
+.row{display:flex;gap:9px;align-items:center}
+.row>*{flex:1}
+.hidden{display:none!important}
+.hint{font-size:12px;color:var(--muted);line-height:1.5}
+.tabs{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#100d18ed;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px}
+.tabs button{max-width:220px;flex:1;background:transparent;border:0;color:var(--muted);padding:10px 4px;border-radius:12px;font-size:12px}
+.tabs button.active{background:var(--glow);color:var(--accent)}
+.tabs strong{display:block;font-size:18px;margin-bottom:3px}
+.account{display:flex;gap:15px;align-items:center;padding:17px 18px;border:1px solid #ffffff18;background:linear-gradient(115deg,var(--panel2),#17121f);border-radius:19px;margin:11px 0;width:100%;min-height:76px;text-align:left;box-shadow:0 7px 22px #0003;transition:transform .16s,border-color .16s,box-shadow .16s}
+.account:active{transform:scale(.985);border-color:var(--accent);box-shadow:0 0 0 2px var(--glow)}
+.logo{width:46px;height:46px;flex:none;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,var(--glow),#ffffff08);border:1px solid var(--glow);color:var(--accent);font-weight:900;font-size:19px}
+.account .meta{min-width:0;flex:1}
+.account .meta b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;letter-spacing:.1px}
+.account .chev{color:var(--accent);font-size:25px;font-weight:300}
+.swatches{display:flex;gap:12px;flex-wrap:wrap}
+.swatch{width:34px;height:34px;border-radius:50%;border:3px solid #ffffff44}
+.swatch.selected{outline:2px solid white;outline-offset:3px}
+.setupChoice{display:flex;gap:10px;margin:12px 0}
+.setupChoice button{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left}
+.setupChoice button.selected{border-color:var(--accent);box-shadow:0 0 0 2px var(--glow)}
+.detailValue{padding:12px;background:#100d18;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}
+.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:var(--panel2);padding:12px 18px;border:1px solid var(--line);border-radius:12px;z-index:10;box-shadow:0 8px 30px #0008}
+.updateBanner{position:fixed;z-index:20;left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom));max-width:680px;margin:auto;padding:14px;background:var(--panel2);border:1px solid var(--accent);border-radius:16px;box-shadow:0 8px 35px #0009;display:flex;align-items:center;gap:12px}
+.updateBanner span{flex:1;font-size:13px}
 </style>
 </head>
 <body>
 <div class="app">
-<header class="top"><div class="brand">SECURITY <b>NOTES</b></div><div class="eyebrow" id="status">LOKAL</div></header>
+<header class="top"><div class="brand">SECURITY <b>NOTES</b></div></header>
+
 <section id="setup" class="hidden">
- <div class="eyebrow">ERSTEINRICHTUNG</div><h1 class="title">Dein privater Tresor.</h1><p class="sub">Lege fest, wie du deine lokal gespeicherten Notizen entsperrst.</p>
- <div class="panel">
-  <div class="setupChoice"><button id="choosePass" class="selected" type="button"><b>Master-Passwort</b><p class="hint">Mindestens 10 Zeichen · empfohlen</p></button><button id="choosePin" type="button"><b>4-stelliger PIN</b><p class="hint">Bequemer, aber deutlich schwächer</p></button></div>
-  <label class="field"><span id="credentialLabel">Master-Passwort (mind. 10 Zeichen)</span><input id="newCredential" type="password" autocomplete="new-password"></label>
-  <label class="field"><span>Wiederholen</span><input id="confirmCredential" type="password" autocomplete="new-password"></label>
-  <p class="hint" id="setupHint">Verwende ein langes, einzigartiges Passwort. Ein vierstelliger PIN ist für echte Zugangsdaten nicht empfehlenswert.</p>
-  <button class="btn full" id="createVault">Tresor erstellen</button>
- </div>
-</section>
-<section id="unlock" class="hidden">
- <div class="eyebrow">WILLKOMMEN ZURÜCK</div><h1 class="title">App entsperren</h1><p class="sub">Deine Daten bleiben auf diesem Gerät.</p>
- <div class="panel"><label class="field"><span id="unlockLabel">Master-Passwort</span><input id="unlockCredential" type="password" autocomplete="current-password"></label><button class="btn full" id="unlockBtn">Entsperren</button><p class="hint" id="unlockError"></p></div>
-</section>
-<section id="main" class="hidden">
- <div id="notesView">
-  <div class="eyebrow">DEIN ÜBERBLICK</div><h1 class="title">Notes</h1><p class="sub">Zugangsdaten und wichtige Notizen an einem Ort.</p>
-  <input class="search" id="search" placeholder="Suchen …" aria-label="Suchen">
-  <div id="accountList"></div><button class="btn full" id="addBtn">＋ Konto hinzufügen</button>
- </div>
- <div id="detailView" class="hidden">
-  <button class="btn secondary" id="backBtn">← Zurück</button><div class="eyebrow" style="margin-top:22px">KONTODETAILS</div><h1 class="title" id="detailTitle"></h1><div id="detailFields"></div>
-  <div class="row"><button class="btn secondary" id="editBtn">Bearbeiten</button><button class="btn danger" id="deleteBtn">Löschen</button></div>
- </div>
- <div id="formView" class="hidden">
-  <button class="btn secondary" id="cancelForm">← Abbrechen</button><h1 class="title" id="formTitle">Konto hinzufügen</h1>
-  <label class="field"><span>Dienst / Website</span><input id="fService" placeholder="z. B. Instagram"></label>
-  <label class="field"><span>E-Mail</span><input id="fEmail" autocomplete="off"></label>
-  <label class="field"><span>Benutzername</span><input id="fUsername" autocomplete="off"></label>
-  <label class="field"><span>Passwort</span><input id="fPassword" autocomplete="new-password"></label>
-  <label class="field"><span>Wiederherstellungscodes</span><textarea id="fRecovery"></textarea></label>
-  <label class="field"><span>Notizen</span><textarea id="fNotes"></textarea></label>
-  <button class="btn full" id="saveAccount">Speichern</button>
- </div>
- <div id="lockView" class="hidden"><div class="eyebrow">SICHERHEIT</div><h1 class="title">Tresor gesperrt</h1><p class="sub">Die Inhalte werden beim Sperren aus dem Arbeitsspeicher entfernt.</p><button class="btn full" id="lockNow">Jetzt sperren</button></div>
- <div id="settingsView" class="hidden"><div class="eyebrow">ANPASSEN</div><h1 class="title">Einstellungen</h1>
-  <div class="panel"><b>Akzentfarbe</b><p class="hint">Wähle deine Farbe.</p><div class="swatches" id="swatches"></div></div>
-  <div class="panel"><b>Hintergrund</b><p class="hint">Wähle den dunklen Hintergrundstil.</p><div class="row"><button class="btn secondary" id="bgDark">Mitternacht</button><button class="btn secondary" id="bgPlum">Pflaume</button></div></div>
-  <div class="panel"><b>Backup</b><p class="hint">Exportiert eine verschlüsselte Tresor-Datei. Bewahre sie sicher auf. Ohne Passwort/PIN kannst du sie nicht wiederherstellen.</p><button class="btn secondary full" id="exportBtn">Verschlüsseltes Backup exportieren</button><label class="btn secondary full" style="display:block;text-align:center;margin-top:9px">Backup importieren<input id="importFile" type="file" accept=".json,application/json" hidden></label></div>
-  <div class="panel"><b>Über SECURITY NOTES</b><p class="hint">Die Daten werden lokal im Browser gespeichert und mit AES-GCM verschlüsselt. Diese Web-App wurde nicht unabhängig sicherheitsgeprüft. Ein vierstelliger PIN ist schwach. Browserdaten können durch iOS oder den Nutzer gelöscht werden. Erstelle regelmäßig ein Backup.</p></div>
- </div>
-</section>
+<div class="eyebrow">ERSTEINRICHTUNG</div>
+<h1 class="title">Dein privater Tresor.</h1>
+<p class="sub">Lege fest, wie du deine lokal gespeicherten Notizen entsperrst.</p>
+<div class="panel">
+<div class="setupChoice">
+<button id="choosePass" class="selected" type="button"><b>Master-Passwort</b><p class="hint">Mindestens 10 Zeichen · empfohlen</p></button>
+<button id="choosePin" type="button"><b>4-stelliger PIN</b><p class="hint">Bequemer, aber deutlich schwächer</p></button>
 </div>
-<nav class="tabs hidden" id="tabs"><button class="active" data-tab="notes"><strong>▤</strong>Notes</button><button data-tab="lock"><strong>⌑</strong>Lock</button><button data-tab="settings"><strong>⚙</strong>Settings</button></nav>
+<label class="field"><span id="credentialLabel">Master-Passwort (mind. 10 Zeichen)</span><input id="newCredential" type="password" autocomplete="new-password"></label>
+<label class="field"><span>Wiederholen</span><input id="confirmCredential" type="password" autocomplete="new-password"></label>
+<p class="hint" id="setupHint">Verwende ein langes, einzigartiges Passwort. Ein vierstelliger PIN ist für echte Zugangsdaten nicht empfehlenswert.</p>
+<button class="btn full" id="createVault">Tresor erstellen</button>
+</div>
+</section>
+
+<section id="unlock" class="hidden">
+<div class="eyebrow">WILLKOMMEN ZURÜCK</div>
+<h1 class="title">App entsperren</h1>
+<p class="sub">Deine Daten bleiben auf diesem Gerät.</p>
+<div class="panel">
+<label class="field"><span id="unlockLabel">Master-Passwort</span><input id="unlockCredential" type="password" autocomplete="current-password"></label>
+<button class="btn full" id="unlockBtn">Entsperren</button>
+<p class="hint" id="unlockError"></p>
+</div>
+</section>
+
+<section id="main" class="hidden">
+<div id="notesView">
+<div class="eyebrow">DEIN ÜBERBLICK</div>
+<h1 class="title">Notes</h1>
+<p class="sub">Zugangsdaten und wichtige Notizen an einem Ort.</p>
+<input class="search" id="search" placeholder="Suchen …" aria-label="Suchen">
+<div id="accountList"></div>
+<button class="btn full" id="addBtn">＋ Konto hinzufügen</button>
+</div>
+
+<div id="detailView" class="hidden">
+<button class="btn secondary" id="backBtn">← Zurück</button>
+<div class="eyebrow" style="margin-top:22px">KONTODETAILS</div>
+<h1 class="title" id="detailTitle"></h1>
+<div id="detailFields"></div>
+<div class="row"><button class="btn secondary" id="editBtn">Bearbeiten</button><button class="btn danger" id="deleteBtn">Löschen</button></div>
+</div>
+
+<div id="formView" class="hidden">
+<button class="btn secondary" id="cancelForm">← Abbrechen</button>
+<h1 class="title" id="formTitle">Konto hinzufügen</h1>
+<label class="field"><span>Dienst / Website</span><input id="fService" placeholder="z. B. Instagram"></label>
+<label class="field"><span>E-Mail</span><input id="fEmail" autocomplete="off"></label>
+<label class="field"><span>Benutzername</span><input id="fUsername" autocomplete="off"></label>
+<label class="field"><span>Passwort</span><input id="fPassword" autocomplete="new-password"></label>
+<label class="field"><span>Wiederherstellungscodes</span><textarea id="fRecovery"></textarea></label>
+<label class="field"><span>Notizen</span><textarea id="fNotes"></textarea></label>
+<button class="btn full" id="saveAccount">Speichern</button>
+</div>
+</section>
+
+<nav class="tabs hidden" id="tabs">
+<button class="active" data-tab="notes"><strong>▤</strong>Notes</button>
+<button data-tab="settings"><strong>⚙</strong>Settings</button>
+</nav>
 <div id="toast" class="toast hidden"></div>
-<div id="updateBanner" class="updateBanner hidden"><span><b>Neue Version verfügbar</b><br>Update installieren, um die aktuelle Version zu laden.</span><button class="btn" id="updateNow">Update</button><button class="btn secondary" id="updateLater">Später</button></div>
+<div id="updateBanner" class="updateBanner hidden">
+<span><b>Neue Version verfügbar</b><br>Update installieren, um die aktuelle Version zu laden.</span>
+<button class="btn" id="updateNow">Update</button>
+<button class="btn secondary" id="updateLater">Später</button>
+</div>
+</div>
+</body>
+</html>
+
 <script>
-(()=> {
+(()=>{
 'use strict';
+
 const $=id=>document.getElementById(id);
-const DB='security_notes_v1', PALETTE=['#a875ff','#4d8dff','#ff6da9','#36d6e8','#5bd69a','#ff9b4a'];
-let mode='password', key=null, vault=null, selected=null, editing=null, tab='notes';
-const enc=new TextEncoder(), dec=new TextDecoder();
-function showToast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2300)}
-function b64(b){return btoa(String.fromCharCode(...new Uint8Array(b)))}
-function un64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
-function rand(n){return crypto.getRandomValues(new Uint8Array(n))}
-async function derive(credential,salt){return crypto.subtle.importKey('raw',enc.encode(credential),'PBKDF2',false,['deriveKey']).then(k=>crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt']))}
-async function encrypt(data,k=key){const iv=rand(12);const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(JSON.stringify(data)));return {iv:b64(iv),cipher:b64(cipher)}}
-async function decrypt(blob,k=key){const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(blob.iv)},k,un64(blob.cipher));return JSON.parse(dec.decode(plain))}
-function readDB(){try{return JSON.parse(localStorage.getItem(DB)||'null')}catch{return null}}
-async function persist(){const blob=await encrypt(vault);const old=readDB();localStorage.setItem(DB,JSON.stringify({version:1,mode:old.mode,salt:old.salt,check:old.check,blob}))}
+const DB='security_notes_v1';
+const PALETTE=['#a875ff','#4d8dff','#ff6da9','#36d6e8','#5bd69a','#ff9b4a'];
+
+let mode='password';
+let key=null;
+let vault=null;
+let selected=null;
+let editing=null;
+
+const enc=new TextEncoder();
+const dec=new TextDecoder();
+
+function showToast(t){
+ $('toast').textContent=t;
+ $('toast').classList.remove('hidden');
+ setTimeout(()=>$('toast').classList.add('hidden'),2300);
+}
+
+function b64(b){
+ return btoa(String.fromCharCode(...new Uint8Array(b)));
+}
+
+function un64(s){
+ return Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+}
+
+function rand(n){
+ return crypto.getRandomValues(new Uint8Array(n));
+}
+
+async function derive(credential,salt){
+ const k=await crypto.subtle.importKey(
+  'raw',enc.encode(credential),'PBKDF2',false,['deriveKey']
+ );
+ return crypto.subtle.deriveKey(
+  {name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},
+  k,
+  {name:'AES-GCM',length:256},
+  false,
+  ['encrypt','decrypt']
+ );
+}
+
+async function encrypt(data,k=key){
+ const iv=rand(12);
+ const cipher=await crypto.subtle.encrypt(
+  {name:'AES-GCM',iv},
+  k,
+  enc.encode(JSON.stringify(data))
+ );
+ return {iv:b64(iv),cipher:b64(cipher)};
+}
+
+async function decrypt(blob,k=key){
+ const plain=await crypto.subtle.decrypt(
+  {name:'AES-GCM',iv:un64(blob.iv)},
+  k,
+  un64(blob.cipher)
+ );
+ return JSON.parse(dec.decode(plain));
+}
+
+function readDB(){
+ try{return JSON.parse(localStorage.getItem(DB)||'null')}
+ catch{return null}
+}
+
+async function persist(){
+ const blob=await encrypt(vault);
+ const old=readDB();
+ localStorage.setItem(DB,JSON.stringify({
+  version:1,
+  mode:old.mode,
+  salt:old.salt,
+  check:old.check,
+  blob
+ }));
+}
+
 async function create(){
- const a=$('newCredential').value,b=$('confirmCredential').value;
- if(a!==b){showToast('Die Eingaben stimmen nicht überein.');return}
- if(mode==='password'&&a.length<10){showToast('Mindestens 10 Zeichen verwenden.');return}
- if(mode==='pin'&&!/^\d{4}$/.test(a)){showToast('Bitte genau 4 Ziffern eingeben.');return}
- const salt=rand(16);key=await derive(a,salt);vault={accounts:[],accent:PALETTE[0],background:'midnight'};
+ const a=$('newCredential').value;
+ const b=$('confirmCredential').value;
+
+ if(a!==b){
+  showToast('Die Eingaben stimmen nicht überein.');
+  return;
+ }
+
+ if(mode==='password'&&a.length<10){
+  showToast('Mindestens 10 Zeichen verwenden.');
+  return;
+ }
+
+ if(mode==='pin'&&!/^\d{4}$/.test(a)){
+  showToast('Bitte genau 4 Ziffern eingeben.');
+  return;
+ }
+
+ const salt=rand(16);
+ key=await derive(a,salt);
+ vault={accounts:[],accent:PALETTE[0],background:'midnight'};
+
  const check=await encrypt({check:'SECURITY NOTES'});
- localStorage.setItem(DB,JSON.stringify({version:1,mode,salt:b64(salt),check,blob:await encrypt(vault)}));
- $('newCredential').value='';$('confirmCredential').value='';enterApp();
+
+ localStorage.setItem(DB,JSON.stringify({
+  version:1,
+  mode,
+  salt:b64(salt),
+  check,
+  blob:await encrypt(vault)
+ }));
+
+ $('newCredential').value='';
+ $('confirmCredential').value='';
+ enterApp();
 }
+
 async function unlock(){
- const db=readDB(),c=$('unlockCredential').value;
- try{key=await derive(c,un64(db.salt));const test=await decrypt(db.check);if(test.check!=='SECURITY NOTES')throw Error();vault=await decrypt(db.blob);$('unlockCredential').value='';$('unlockError').textContent='';enterApp()}
- catch{key=null;vault=null;$('unlockError').textContent='Falsches Passwort / falscher PIN oder beschädigter Tresor.'}
+ const db=readDB();
+ const c=$('unlockCredential').value;
+
+ try{
+  key=await derive(c,un64(db.salt));
+  const test=await decrypt(db.check);
+  if(test.check!=='SECURITY NOTES')throw Error();
+
+  vault=await decrypt(db.blob);
+  $('unlockCredential').value='';
+  $('unlockError').textContent='';
+  enterApp();
+ }catch{
+  key=null;
+  vault=null;
+  $('unlockError').textContent='Falsches Passwort / falscher PIN oder beschädigter Tresor.';
+ }
 }
-function hideAll(){['setup','unlock','main'].forEach(x=>$(x).classList.add('hidden'))}
-function enterApp(){hideAll();$('main').classList.remove('hidden');$('tabs').classList.remove('hidden');applyTheme();showTab('notes')}
-function lock(){if(!key)return;key=null;vault=null;selected=null;editing=null;hideAll();$('tabs').classList.add('hidden');$('unlock').classList.remove('hidden');const db=readDB();$('unlockLabel').textContent=db.mode==='pin'?'4-stelliger PIN':'Master-Passwort';$('unlockCredential').type='password';}
-function applyTheme(){document.documentElement.style.setProperty('--accent',vault.accent||PALETTE[0]);document.documentElement.style.setProperty('--glow',(vault.accent||PALETTE[0])+'55');document.documentElement.style.setProperty('--bg',vault.background==='plum'?'#160d1b':'#100d18')}
-function showTab(which){tab=which;['notesView','detailView','formView','lockView','settingsView'].forEach(x=>$(x).classList.add('hidden'));$('tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.tab===which));if(which==='notes'){$('notesView').classList.remove('hidden');renderList()}if(which==='lock'){$('lockView').classList.remove('hidden')}if(which==='settings'){$('settingsView').classList.remove('hidden');renderSwatches()}}
-function renderList(){const q=$('search').value.toLowerCase();const list=$('accountList');list.innerHTML='';const items=(vault?.accounts||[]).filter(a=>(a.service+' '+a.email+' '+a.username).toLowerCase().includes(q));if(!items.length){list.innerHTML='<div class="panel"><b>Noch keine Einträge</b><p class="hint">Füge dein erstes Konto hinzu.</p></div>';return}items.sort((a,b)=>a.service.localeCompare(b.service)).forEach(a=>{const btn=document.createElement('button');btn.className='account';const logo=document.createElement('div');logo.className='logo';logo.textContent=(a.service||'?').trim().charAt(0).toUpperCase();const meta=document.createElement('div');meta.className='meta';const name=document.createElement('b');name.textContent=a.service;const small=document.createElement('small');small.textContent=a.email||a.username||'Keine Zusatzinfo';meta.append(name,small);const chev=document.createElement('span');chev.className='chev';chev.textContent='›';btn.append(logo,meta,chev);btn.onclick=()=>openDetail(a.id);list.append(btn)})}
-function openDetail(id){selected=id;const a=vault.accounts.find(x=>x.id===id);if(!a)return;$('detailTitle').textContent=a.service;$('detailFields').innerHTML='';[['E-Mail',a.email],['Benutzername',a.username],['Passwort',a.password],['Wiederherstellungscodes',a.recovery],['Notizen',a.notes]].forEach(([label,value])=>{if(!value)return;const wrap=document.createElement('div');wrap.className='field';const l=document.createElement('span');l.textContent=label;const v=document.createElement('div');v.className='detailValue';v.textContent=label==='Passwort'?'••••••••••':value;wrap.append(l,v);if(label==='Passwort'){const row=document.createElement('div');row.className='row';const toggle=document.createElement('button');toggle.className='btn secondary';toggle.textContent='Anzeigen';let visible=false;toggle.onclick=()=>{visible=!visible;v.textContent=visible?value:'••••••••••';toggle.textContent=visible?'Verbergen':'Anzeigen'};const copy=document.createElement('button');copy.className='btn secondary';copy.textContent='Kopieren';copy.onclick=()=>copyText(value);row.append(toggle,copy);wrap.append(row)}else{const copy=document.createElement('button');copy.className='btn secondary';copy.textContent='Kopieren';copy.style.marginTop='7px';copy.onclick=()=>copyText(value);wrap.append(copy)}$('detailFields').append(wrap)});['notesView','formView','lockView','settingsView'].forEach(x=>$(x).classList.add('hidden'));$('detailView').classList.remove('hidden')}
-async function copyText(s){try{await navigator.clipboard.writeText(s);showToast('Kopiert')}catch{showToast('Kopieren nicht möglich')}}
-function openForm(id){editing=id||null;const a=id?vault.accounts.find(x=>x.id===id):{};$('formTitle').textContent=id?'Konto bearbeiten':'Konto hinzufügen';[['fService','service'],['fEmail','email'],['fUsername','username'],['fPassword','password'],['fRecovery','recovery'],['fNotes','notes']].forEach(([el,k])=>$(el).value=a[k]||'');['notesView','detailView','lockView','settingsView'].forEach(x=>$(x).classList.add('hidden'));$('formView').classList.remove('hidden')}
-async function save(){const service=$('fService').value.trim();if(!service){showToast('Bitte Dienst / Website eintragen.');return}const item={id:editing||crypto.randomUUID(),service,email:$('fEmail').value.trim(),username:$('fUsername').value.trim(),password:$('fPassword').value,recovery:$('fRecovery').value,notes:$('fNotes').value};if(editing){const i=vault.accounts.findIndex(x=>x.id===editing);vault.accounts[i]=item}else vault.accounts.push(item);await persist();showTab('notes');showToast('Gespeichert')}
-function renderSwatches(){const root=$('swatches');root.innerHTML='';PALETTE.forEach(c=>{const b=document.createElement('button');b.className='swatch'+(vault.accent===c?' selected':'');b.style.background=c;b.setAttribute('aria-label','Akzentfarbe');b.onclick=async()=>{vault.accent=c;applyTheme();await persist();renderSwatches()};root.append(b)})}
-async function exportBackup(){const blob=readDB();const file=new Blob([JSON.stringify(blob)],{type:'application/json'});const url=URL.createObjectURL(file);const a=document.createElement('a');a.href=url;a.download='security-notes-backup.json';a.click();URL.revokeObjectURL(url)}
-function setupUI(){hideAll();const db=readDB();if(db){$('unlock').classList.remove('hidden');$('unlockLabel').textContent=db.mode==='pin'?'4-stelliger PIN':'Master-Passwort'}else $('setup').classList.remove('hidden')}
-$('choosePass').onclick=()=>{mode='password';$('choosePass').classList.add('selected');$('choosePin').classList.remove('selected');$('credentialLabel').textContent='Master-Passwort (mind. 10 Zeichen)';$('newCredential').inputMode='text';$('newCredential').type='password';$('setupHint').textContent='Verwende ein langes, einzigartiges Passwort. Ein vierstelliger PIN ist für echte Zugangsdaten nicht empfehlenswert.'};
-$('choosePin').onclick=()=>{mode='pin';$('choosePin').classList.add('selected');$('choosePass').classList.remove('selected');$('credentialLabel').textContent='4-stelliger PIN';$('newCredential').inputMode='numeric';$('newCredential').type='password';$('setupHint').textContent='Achtung: Vier Ziffern sind schwach. Für echte Zugangsdaten wird dringend ein Master-Passwort empfohlen.'};
-$('createVault').onclick=create;$('unlockBtn').onclick=unlock;$('unlockCredential').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
-$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));$('addBtn').onclick=()=>openForm();$('search').oninput=renderList;$('backBtn').onclick=()=>showTab('notes');$('editBtn').onclick=()=>openForm(selected);
-$('deleteBtn').onclick=async()=>{if(!confirm('Diesen Eintrag wirklich löschen?'))return;vault.accounts=vault.accounts.filter(x=>x.id!==selected);await persist();showTab('notes');showToast('Eintrag gelöscht')};
-$('cancelForm').onclick=()=>selected?openDetail(selected):showTab('notes');$('saveAccount').onclick=save;$('lockNow').onclick=lock;
-$('bgDark').onclick=async()=>{vault.background='midnight';applyTheme();await persist()};$('bgPlum').onclick=async()=>{vault.background='plum';applyTheme();await persist()};
-$('exportBtn').onclick=exportBackup;
-$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!data.blob||!data.salt)throw Error();const credential=prompt(data.mode==='pin'?'Backup-PIN eingeben':'Backup-Master-Passwort eingeben');if(credential===null)return;const k=await derive(credential,un64(data.salt));const check=await decrypt(data.check,k);if(check.check!=='SECURITY NOTES')throw Error();const imported=await decrypt(data.blob,k);key=k;vault=imported;localStorage.setItem(DB,JSON.stringify(data));enterApp();showToast('Backup importiert')}catch{showToast('Import fehlgeschlagen – Datei oder Zugangsdaten prüfen.')}e.target.value=''};
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')lock()});
-window.addEventListener('pagehide',lock);
-// PWA-Service-Worker und Update-Erkennung
-let pendingWorker = null;
-const updateBanner = $('updateBanner');
-function showUpdate(worker) {
-  pendingWorker = worker;
-  updateBanner.classList.remove('hidden');
+
+function hideAll(){
+ ['setup','unlock','main'].forEach(x=>$(x).classList.add('hidden'));
 }
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', async () => {
-    try {
-      const registration = await navigator.serviceWorker.register('./sw.js');
-      await registration.update();
 
-      if (registration.waiting && navigator.serviceWorker.controller) {
-        showUpdate(registration.waiting);
-      }
-
-      registration.addEventListener('updatefound', () => {
-        const installing = registration.installing;
-        if (!installing) return;
-        installing.addEventListener('statechange', () => {
-          if (installing.state === 'installed' &&
-              navigator.serviceWorker.controller) {
-            showUpdate(installing);
-          }
-        });
-      });
-
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') registration.update();
-      });
-
-      navigator.serviceWorker.addEventListener('controllerchange', () => {
-        window.location.reload();
-      });
-    } catch (error) {
-      console.warn('Service Worker konnte nicht registriert werden:', error);
-    }
-  });
+function enterApp(){
+ hideAll();
+ $('main').classList.remove('hidden');
+ $('tabs').classList.remove('hidden');
+ applyTheme();
+ showTab('notes');
 }
-$('updateNow').onclick = () => {
-  if (pendingWorker) pendingWorker.postMessage('SKIP_WAITING');
+
+function lock(){
+ if(!key)return;
+ key=null;
+ vault=null;
+ selected=null;
+ editing=null;
+ hideAll();
+ $('tabs').classList.add('hidden');
+ $('unlock').classList.remove('hidden');
+
+ const db=readDB();
+ $('unlockLabel').textContent=db.mode==='pin'?'4-stelliger PIN':'Master-Passwort';
+ $('unlockCredential').type='password';
+}
+
+function applyTheme(){
+ document.documentElement.style.setProperty('--accent',vault.accent||PALETTE[0]);
+ document.documentElement.style.setProperty('--glow',(vault.accent||PALETTE[0])+'55');
+ document.documentElement.style.setProperty('--bg',vault.background==='plum'?'#160d1b':'#100d18');
+}
+
+function showTab(which){
+ ['notesView','detailView','formView','settingsView'].forEach(x=>$(x).classList.add('hidden'));
+
+ $('tabs').querySelectorAll('button').forEach(b=>{
+  b.classList.toggle('active',b.dataset.tab===which);
+ });
+
+ if(which==='notes'){
+  $('notesView').classList.remove('hidden');
+  renderList();
+ }
+
+ if(which==='settings'){
+  $('settingsView').classList.remove('hidden');
+  renderSwatches();
+ }
+}
+
+function renderList(){
+ const q=$('search').value.toLowerCase();
+ const list=$('accountList');
+ list.innerHTML='';
+
+ const items=(vault?.accounts||[]).filter(a=>
+  (a.service+' '+a.email+' '+a.username).toLowerCase().includes(q)
+ );
+
+ items.sort((a,b)=>a.service.localeCompare(b.service));
+
+ items.forEach(a=>{
+  const btn=document.createElement('button');
+  btn.className='account';
+
+  const logo=document.createElement('div');
+  logo.className='logo';
+  logo.textContent=(a.service||'?').trim().charAt(0).toUpperCase();
+
+  const meta=document.createElement('div');
+  meta.className='meta';
+
+  const name=document.createElement('b');
+  name.textContent=a.service;
+  meta.append(name);
+
+  const chev=document.createElement('span');
+  chev.className='chev';
+  chev.textContent='›';
+
+  btn.append(logo,meta,chev);
+  btn.onclick=()=>openDetail(a.id);
+  list.append(btn);
+ });
+}
+</script>
+
+function openDetail(id){
+ selected=id;
+ const a=vault.accounts.find(x=>x.id===id);
+ if(!a)return;
+
+ $('detailTitle').textContent=a.service;
+ $('detailFields').innerHTML='';
+
+ [['E-Mail',a.email],['Benutzername',a.username],
+  ['Passwort',a.password],['Wiederherstellungscodes',a.recovery],
+  ['Notizen',a.notes]
+ ].forEach(([label,value])=>{
+  if(!value)return;
+
+  const wrap=document.createElement('div');
+  wrap.className='field';
+
+  const l=document.createElement('span');
+  l.textContent=label;
+
+  const v=document.createElement('div');
+  v.className='detailValue';
+  v.textContent=label==='Passwort'?'••••••••••':value;
+
+  wrap.append(l,v);
+
+  if(label==='Passwort'){
+   const row=document.createElement('div');
+   row.className='row';
+
+   const toggle=document.createElement('button');
+   toggle.className='btn secondary';
+   toggle.textContent='Anzeigen';
+
+   let visible=false;
+
+   toggle.onclick=()=>{
+    visible=!visible;
+    v.textContent=visible?value:'••••••••••';
+    toggle.textContent=visible?'Verbergen':'Anzeigen';
+   };
+
+   const copy=document.createElement('button');
+   copy.className='btn secondary';
+   copy.textContent='Kopieren';
+   copy.onclick=()=>copyText(value);
+
+   row.append(toggle,copy);
+   wrap.append(row);
+  }else{
+   const copy=document.createElement('button');
+   copy.className='btn secondary';
+   copy.textContent='Kopieren';
+   copy.style.marginTop='7px';
+   copy.onclick=()=>copyText(value);
+   wrap.append(copy);
+  }
+
+  $('detailFields').append(wrap);
+ });
+
+ ['notesView','formView','settingsView'].forEach(x=>$(x).classList.add('hidden'));
+ $('detailView').classList.remove('hidden');
+}
+
+async function copyText(s){
+ try{
+  await navigator.clipboard.writeText(s);
+  showToast('Kopiert');
+ }catch{
+  showToast('Kopieren nicht möglich');
+ }
+}
+
+function openForm(id){
+ editing=id||null;
+ const a=id?vault.accounts.find(x=>x.id===id):{};
+
+ $('formTitle').textContent=id?'Konto bearbeiten':'Konto hinzufügen';
+
+ [['fService','service'],['fEmail','email'],
+  ['fUsername','username'],['fPassword','password'],
+  ['fRecovery','recovery'],['fNotes','notes']
+ ].forEach(([el,k])=>$(el).value=a[k]||'');
+
+ ['notesView','detailView','settingsView'].forEach(x=>$(x).classList.add('hidden'));
+ $('formView').classList.remove('hidden');
+}
+
+async function save(){
+ const service=$('fService').value.trim();
+
+ if(!service){
+  showToast('Bitte Dienst / Website eintragen.');
+  return;
+ }
+
+ const item={
+  id:editing||crypto.randomUUID(),
+  service,
+  email:$('fEmail').value.trim(),
+  username:$('fUsername').value.trim(),
+  password:$('fPassword').value,
+  recovery:$('fRecovery').value,
+  notes:$('fNotes').value
+ };
+
+ if(editing){
+  const i=vault.accounts.findIndex(x=>x.id===editing);
+  vault.accounts[i]=item;
+ }else{
+  vault.accounts.push(item);
+ }
+
+ await persist();
+ showTab('notes');
+ showToast('Gespeichert');
+}
+
+function renderSwatches(){
+ const root=$('swatches');
+ root.innerHTML='';
+
+ PALETTE.forEach(c=>{
+  const b=document.createElement('button');
+  b.className='swatch'+(vault.accent===c?' selected':'');
+  b.style.background=c;
+  b.setAttribute('aria-label','Akzentfarbe');
+
+  b.onclick=async()=>{
+   vault.accent=c;
+   applyTheme();
+   await persist();
+   renderSwatches();
+  };
+
+  root.append(b);
+ });
+}
+
+async function exportBackup(){
+ const blob=readDB();
+ const file=new Blob([JSON.stringify(blob)],{type:'application/json'});
+ const url=URL.createObjectURL(file);
+ const a=document.createElement('a');
+ a.href=url;
+ a.download='security-notes-backup.json';
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
+function setupUI(){
+ hideAll();
+ const db=readDB();
+
+ if(db){
+  $('unlock').classList.remove('hidden');
+  $('unlockLabel').textContent=db.mode==='pin'?'4-stelliger PIN':'Master-Passwort';
+ }else{
+  $('setup').classList.remove('hidden');
+ }
+}
+
+$('choosePass').onclick=()=>{
+ mode='password';
+ $('choosePass').classList.add('selected');
+ $('choosePin').classList.remove('selected');
+ $('credentialLabel').textContent='Master-Passwort (mind. 10 Zeichen)';
+ $('newCredential').inputMode='text';
+ $('newCredential').type='password';
+ $('setupHint').textContent='Verwende ein langes, einzigartiges Passwort. Ein vierstelliger PIN ist für echte Zugangsdaten nicht empfehlenswert.';
 };
-$('updateLater').onclick = () => updateBanner.classList.add('hidden');
+
+$('choosePin').onclick=()=>{
+ mode='pin';
+ $('choosePin').classList.add('selected');
+ $('choosePass').classList.remove('selected');
+ $('credentialLabel').textContent='4-stelliger PIN';
+ $('newCredential').inputMode='numeric';
+ $('newCredential').type='password';
+ $('setupHint').textContent='Achtung: Vier Ziffern sind schwach. Für echte Zugangsdaten wird dringend ein Master-Passwort empfohlen.';
+};
+
+$('createVault').onclick=create;
+$('unlockBtn').onclick=unlock;
+
+$('unlockCredential').addEventListener('keydown',e=>{
+ if(e.key==='Enter')unlock();
+});
+
+$('tabs').querySelectorAll('button').forEach(b=>{
+ b.onclick=()=>showTab(b.dataset.tab);
+});
+
+$('addBtn').onclick=()=>openForm();
+$('search').oninput=renderList;
+$('backBtn').onclick=()=>showTab('notes');
+$('editBtn').onclick=()=>openForm(selected);
+
+$('deleteBtn').onclick=async()=>{
+ if(!confirm('Diesen Eintrag wirklich löschen?'))return;
+ vault.accounts=vault.accounts.filter(x=>x.id!==selected);
+ await persist();
+ showTab('notes');
+ showToast('Eintrag gelöscht');
+};
+
+$('cancelForm').onclick=()=>selected?openDetail(selected):showTab('notes');
+$('saveAccount').onclick=save;
+
+$('bgDark').onclick=async()=>{
+ vault.background='midnight';
+ applyTheme();
+ await persist();
+};
+
+$('bgPlum').onclick=async()=>{
+ vault.background='plum';
+ applyTheme();
+ await persist();
+};
+
+$('exportBtn').onclick=exportBackup;
+
+$('importFile').onchange=async e=>{
+ const f=e.target.files[0];
+ if(!f)return;
+
+ try{
+  const data=JSON.parse(await f.text());
+  if(!data.blob||!data.salt)throw Error();
+
+  const credential=prompt(data.mode==='pin'?'Backup-PIN eingeben':'Backup-Master-Passwort eingeben');
+  if(credential===null)return;
+
+  const k=await derive(credential,un64(data.salt));
+  const check=await decrypt(data.check,k);
+  if(check.check!=='SECURITY NOTES')throw Error();
+
+  const imported=await decrypt(data.blob,k);
+  key=k;
+  vault=imported;
+
+  localStorage.setItem(DB,JSON.stringify(data));
+  enterApp();
+  showToast('Backup importiert');
+ }catch{
+  showToast('Import fehlgeschlagen – Datei oder Zugangsdaten prüfen.');
+ }
+
+ e.target.value='';
+};
+
+$('lockNow').onclick=lock;
+
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='hidden')lock();
+});
+
+window.addEventListener('pagehide',lock);
+
+// UPDATE-SYSTEM
+const APP_VERSION='1.0.1';
+let newestVersion=null;
+const updateBanner=$('updateBanner');
+
+function compareVersions(a,b){
+ const aa=String(a).split('.').map(Number);
+ const bb=String(b).split('.').map(Number);
+
+ for(let i=0;i<Math.max(aa.length,bb.length);i++){
+  const x=aa[i]||0;
+  const y=bb[i]||0;
+
+  if(x>y)return 1;
+  if(x<y)return -1;
+ }
+ return 0;
+}
+
+async function checkForAppUpdate(){
+ try{
+  const response=await fetch('./version.json?check='+Date.now(),{
+   cache:'no-store'
+  });
+
+  if(!response.ok)return;
+
+  const data=await response.json();
+
+  if(data.version&&compareVersions(data.version,APP_VERSION)>0){
+   newestVersion=data.version;
+   updateBanner.classList.remove('hidden');
+  }
+ }catch(error){
+  // Offline: App bleibt weiterhin nutzbar.
+ }
+}
+
+if('serviceWorker' in navigator){
+ window.addEventListener('load',async()=>{
+  try{
+   await navigator.serviceWorker.register('./sw.js');
+   const registration=await navigator.serviceWorker.ready;
+   registration.update().catch(()=>{});
+  }catch(error){
+   console.warn('Service Worker konnte nicht registriert werden:',error);
+  }
+
+  checkForAppUpdate();
+  setInterval(checkForAppUpdate,60000);
+ });
+
+ document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible')checkForAppUpdate();
+ });
+}
+
+$('updateNow').onclick=()=>{
+ window.location.href='./?update='+Date.now();
+};
+
+$('updateLater').onclick=()=>{
+ updateBanner.classList.add('hidden');
+};
 
 setupUI();
 })();
 </script>
 </body>
 </html>
+
